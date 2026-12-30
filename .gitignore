@@ -1,0 +1,22 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.env.*
+!.env.example
+*.log
+.localcrew/
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+# Local model/runtime downloads and common private key files are not source.
+*.gguf
+*.safetensors
+*.exe
+*.dll
+*.zip
+*.pem
+*.key
+*.pfx
+*.p12

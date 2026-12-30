@@ -1,0 +1,14 @@
+{
+  "tasks": [
+    {"id": "count-records", "kind": "deterministic", "risk": "low", "operation": "count", "items": ["A", "B", "C"]},
+    {"id": "extract-batch", "kind": "extraction", "risk": "low", "check": "exact_oracle", "batch_size": 36, "mode": "experiment", "local_authorized": true, "workflow": "compact_batch", "workload": "record_extraction", "independent_units": true},
+    {"id": "mechanical-migrations", "kind": "code_edit", "risk": "low", "check": "exact_oracle", "batch_size": 12, "mode": "experiment", "local_authorized": true, "workflow": "compact_batch", "workload": "mechanical_migration", "independent_units": true},
+    {"id": "single-discount-function", "kind": "code_edit", "risk": "low", "check": "tests", "batch_size": 1, "mode": "experiment", "local_authorized": true, "workflow": "interactive_mcp"},
+    {"id": "dependent-checkout-files", "kind": "code_edit", "risk": "low", "check": "tests", "batch_size": 3, "mode": "experiment", "local_authorized": true, "workflow": "interactive_mcp", "independent_units": false},
+    {"id": "compact-six-module-pilot", "kind": "code_edit", "risk": "low", "check": "tests", "batch_size": 6, "mode": "experiment", "local_authorized": true, "workflow": "compact_dag", "workload": "bounded_python_project", "independent_units": false, "catalog_reviewed": true},
+    {"id": "production-extraction", "kind": "extraction", "risk": "low", "check": "exact_oracle", "batch_size": 12, "local_authorized": true},
+    {"id": "architecture", "kind": "architecture", "risk": "low"},
+    {"id": "failed-draft", "kind": "code_edit", "outcome": "failed"},
+    {"id": "blocked-benchmark", "kind": "extraction", "outcome": "blocked"}
+  ]
+}

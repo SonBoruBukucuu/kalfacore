@@ -1,0 +1,54 @@
+{
+  "routing": {"id": "usage-report-pilot", "kind": "code_edit", "risk": "low", "check": "tests", "batch_size": 6, "mode": "experiment", "local_authorized": true, "workflow": "compact_dag", "workload": "bounded_python_project", "catalog_reviewed": true},
+  "catalog": {
+    "requirements": {
+      "uncached.py": "Check each type(x) is int, nonnegative, cached<=input else ValueError. Return input-cached. Keep signature, compact if/and/or. No comments/docstrings, all(), any(), generators, comprehensions, loops, attributes, subscripts, annotations or imports.",
+      "raw_total.py": "Check each type(x) is int and >=0 else ValueError; sum. Keep signature, compact if/and/or. No comments/docstrings, all(), any(), generators, comprehensions, loops, attributes, subscripts, annotations or imports.",
+      "basis_change.py": "Check both type(x) is int and >=0 else ValueError; None if before=0 else (before-after)*10000//before. No floats. Keep signature, compact if/and/or. No comments/docstrings, all(), any(), generators, comprehensions, loops, attributes, subscripts, annotations or imports.",
+      "verified_pair.py": "Check each type(x) is bool else ValueError; return AND of three flags. Keep signature, compact if/and/or. No comments/docstrings, all(), any(), generators, comprehensions, loops, attributes, subscripts, annotations or imports.",
+      "direction.py": "Check each delta type(x) is int, verified type(x) is bool first else ValueError. Unverified:'unverified'; three zeros:'equal'; all >=0:'lower'; all <=0:'higher'; else 'mixed'. Explicit and/or. Keep signature. No all(), any(), generators, comprehensions, loops, attributes, subscripts, annotations or imports.",
+      "usage_report.py": "Keep imports/signature. Call uncached,raw_total for both arms; verified_pair on flags; basis_change on total,cached,uncached,output; direction on cached/uncached/output baseline-minus-hybrid and verified. Keys: baseline_total,hybrid_total,baseline_uncached,hybrid_uncached,raw_savings_bp,cached_savings_bp,uncached_savings_bp,output_savings_bp,verified,direction. Propagate errors. No all(), any(), generators, comprehensions, attributes, subscripts, loops, annotations or new imports."
+    },
+    "tests": {
+      "uncached.py": {"path":"test_uncached.py","min_tests":4},
+      "raw_total.py": {"path":"test_raw_total.py","min_tests":4},
+      "basis_change.py": {"path":"test_basis_change.py","min_tests":5},
+      "verified_pair.py": {"path":"test_verified_pair.py","min_tests":3},
+      "direction.py": {"path":"test_direction.py","min_tests":5},
+      "usage_report.py": {"path":"test_usage_report.py","min_tests":8}
+    },
+    "repair_hints": {
+      "test_uncached.Checks.test_normal": "Subtract cached_count from input_count; don't subtract twice or include output tokens.",
+      "test_uncached.Checks.test_empty_and_full": "Zero input with zero cached and all-cached input are both valid and return zero.",
+      "test_uncached.Checks.test_large": "Use exact integer subtraction; never convert large integers to float.",
+      "test_uncached.Checks.test_bad": "Before comparing or subtracting, require type(input_count) is int and type(cached_count) is int. Reject bool, float, None, negatives or cached>input with ValueError.",
+      "test_raw_total.Checks.test_normal": "Raw total equals input_count + output_count; input already includes cached tokens.",
+      "test_raw_total.Checks.test_zero": "Zero counts are valid; two zero counts return zero.",
+      "test_raw_total.Checks.test_large": "Add exact integers; no float conversion or rounding.",
+      "test_raw_total.Checks.test_bad": "Require type(input_count) is int and type(output_count) is int before arithmetic; bool, float, None and negatives must raise ValueError.",
+      "test_basis_change.Checks.test_savings": "Use (before-after)*10000//before with integer floor division; 3 to 2 returns 3333.",
+      "test_basis_change.Checks.test_increase": "Keep signed floor division, not truncation toward zero; 3 to 4 returns -3334.",
+      "test_basis_change.Checks.test_zero": "After input validation, return None when before equals zero; positive before and after zero returns 10000.",
+      "test_basis_change.Checks.test_large": "Use integer floor division without floats, even if before is extremely large.",
+      "test_basis_change.Checks.test_bad": "First require type(before) is int AND type(after) is int; reject bool, float, None and all non-exact ints with ValueError BEFORE comparisons or zero handling. Reject negatives with ValueError too.",
+      "test_verified_pair.Checks.test_true": "For three True flags return boolean True.",
+      "test_verified_pair.Checks.test_each_gate": "All three flags must be True; any False flag returns False.",
+      "test_verified_pair.Checks.test_bad": "Validate all three flags using type(x) is bool before evaluating AND; reject integers, strings or None with ValueError, even if an earlier flag is False.",
+      "test_direction.Checks.test_lower": "Positive deltas mean baseline usage exceeded hybrid usage. All nonnegative and at least one positive is lower.",
+      "test_direction.Checks.test_higher": "All nonpositive and at least one negative is higher; zero doesn't make it mixed.",
+      "test_direction.Checks.test_mixed": "Return mixed for a combination of positive and negative deltas.",
+      "test_direction.Checks.test_equal_unverified": "Validate inputs first; unverified always returns unverified. With verified true, three zero deltas are equal.",
+      "test_direction.Checks.test_bad": "Require exact int (not bool) for all three signed deltas, and exact bool for verified, including when verified is False. Otherwise raise ValueError.",
+      "test_usage_report.Checks.test_real_observation": "For cached_savings_bp call basis_change(b_cached,h_cached), never totals. For output_savings_bp call basis_change(b_output,h_output), never reversed. direction uses cached, uncached and output differences, not total.",
+      "test_usage_report.Checks.test_cached_savings_use_baseline_cached_then_hybrid_cached": "Use basis_change(b_cached,h_cached); baseline cached first. Example 80 to 60 is +2500 basis points, not a total change.",
+      "test_usage_report.Checks.test_output_savings_use_baseline_output_then_hybrid_output": "Use basis_change(b_output,h_output); baseline output first. Example 20 to 5 is +7500 basis points.",
+      "test_usage_report.Checks.test_direction_uses_cached_delta_not_total_delta": "Call direction(b_cached-h_cached,b_uncached-h_uncached,b_output-h_output,verified). Raw total can hide one category increasing.",
+      "test_usage_report.Checks.test_mixed": "Mixed means one raw category reduced and another increased, even when aggregate raw total is lower.",
+      "test_usage_report.Checks.test_incomplete": "Pass all three exact boolean flags to verified_pair; direction must be unverified if any flag is false.",
+      "test_usage_report.Checks.test_zero": "Use basis_change on baseline and hybrid totals in that order; when baseline is zero return None, not zero or a ratio.",
+      "test_usage_report.Checks.test_invalid": "Do not coerce arguments. uncached, raw_total and verified_pair must validate the original arguments and propagate ValueError."
+    },
+    "support": [], "max_repairs": 2
+  },
+  "brief": {"groups":[["uncached.py","raw_total.py"],["basis_change.py","verified_pair.py"],["direction.py","usage_report.py"]]}
+}

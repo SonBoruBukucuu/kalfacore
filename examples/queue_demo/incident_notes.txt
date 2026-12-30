@@ -1,0 +1,2 @@
+I1: Search service. Mitigated, but permanent resolution is pending. Owner was Ada; now Ece.
+I2: Billing service. Resolved and closed. No owner assigned.

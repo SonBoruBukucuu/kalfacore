@@ -1,0 +1,20 @@
+{
+  "jobs": [
+    {
+      "id": "release_notes",
+      "task": "Extract version, fixed_count, and has_known_issues from each release. Count only explicitly fixed issues; planned items do not count.",
+      "files": ["release_notes.txt"],
+      "keys": ["R1", "R2"],
+      "fields": ["version", "fixed_count", "has_known_issues"],
+      "max_tokens": 300
+    },
+    {
+      "id": "service_incidents",
+      "task": "Extract service (the name without the trailing word service, preserve capitalization), resolved (boolean), and current_owner (name or null if unassigned). Mitigation alone is not resolution.",
+      "files": ["incident_notes.txt"],
+      "keys": ["I1", "I2"],
+      "fields": ["service", "resolved", "current_owner"],
+      "max_tokens": 300
+    }
+  ]
+}

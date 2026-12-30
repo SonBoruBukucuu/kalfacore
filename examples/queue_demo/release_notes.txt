@@ -1,0 +1,2 @@
+R1: Release 1.6.2 fixed BUG-7 and BUG-8. BUG-9 is planned. Known issue BUG-10 is open.
+R2: Release 1.7.0 fixed BUG-11. No known issues remain.
