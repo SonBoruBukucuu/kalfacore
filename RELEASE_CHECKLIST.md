@@ -34,10 +34,12 @@ Target: small public experimental preview, not a stable general-purpose autonomo
 - [x] Owner's ordinary PowerShell: actual Windows junction regression passed (one test, 0.193 s). It checks project reads, package creation, storage, and review reads against a redirected temporary directory.
 - [ ] Retest actual symbolic links in an authorized test environment when available; no permission changes required. Two symlink cases skipped in the owner's normal environment; mocked metadata guards pass. Do not claim real symlink integration has been verified.
 - [x] Owner authorized publication; created the empty public GitHub repository `SonBoruBukucuu/kalfacore`. No source files uploaded yet.
-- [ ] Create the initial Git commit after verifying the exact reviewed file manifest and use the owner account's GitHub noreply identity; verify the staged contents before commit.
-- [ ] Push the reviewed commit, confirm the hosted repository and offline CI results, and publish the prerelease only after acceptance checks.
+- [x] Initial commit `dab39c3` verified against all 85 reviewed file hashes; correct GitHub noreply author and committer, clean tree.
+- [x] Pushed initial reviewed commit `dab39c3`; public repository, main branch, MIT license and matching CI commit confirmed.
+- [ ] Hosted offline CI: initial run 52708781603 succeeded on Ubuntu/Python 3.10 and 3.12, failed on both Windows x64 jobs with redirected temporary-storage errors. Prepare a runner-only canonical temporary directory for a corrected run, without changing production guards or skipping tests.
+- [ ] Verify independent checkout and corrected CI before publishing the prerelease.
 
-## GitHub metadata (empty repository created; code not yet uploaded)
+## GitHub metadata (source published; prerelease pending)
 
 - Repository name: `kalfacore`.
 - Description: Delegate bounded coding tasks from cloud agents to local LLMs, with reviewed plans, independent tests, and bounded repair.

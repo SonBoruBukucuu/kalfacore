@@ -24,6 +24,24 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Prepare canonical test-only temporary directory
+        shell: python
+        run: |
+          import os
+          import sys
+          import tempfile
+          from pathlib import Path
+          sys.path.insert(0, str(Path.cwd()))
+          import server
+          # RUNNER_TEMP is the trusted hosted-runner directory, not a model path.
+          # Windows may return a short-name alias in its default TEMP setting.
+          # Use a fresh canonical directory without changing any production guards.
+          base = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+          folder = Path(tempfile.mkdtemp(prefix="kalfacore-ci-", dir=base))
+          server.storage_directory(folder)
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              for name in ("TMPDIR", "TEMP", "TMP"):
+                  env.write(f"{name}={folder}\n")
       - name: Run offline unit tests
         run: python -m unittest discover -s tests -v
       - name: Run offline MCP smoke test

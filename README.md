@@ -4,7 +4,7 @@
 
 KalfaCore (pronounced *kal-fa core*) is a lightweight, open-source bridge that lets a coding agent delegate bounded work to an already-running local LLM, then independently review and verify the result. *Kalfa* is Turkish for a skilled assistant working alongside a master craftsperson.
 
-**Status:** first public experimental preview, `v0.10.0-beta.1` Â· MIT Â· Python standard library only Â· validated on Windows ARM64 with Python 3.12.10.
+**Status:** first public experimental preview, `v0.10.0-beta.1` | MIT | Python standard library only | validated on Windows ARM64 with Python 3.12.10.
 
 ## Why KalfaCore?
 
@@ -68,12 +68,12 @@ See [SECURITY.md](SECURITY.md) for the threat model and remaining limitations. C
 
 ## Documentation and contributions
 
-- [Quick start](QUICKSTART.md) â€” install, local runtime configuration and MCP registration.
-- [Workflow reference](WORKFLOWS.md) â€” tools, routing, staged edits, repair, DAG and benchmark commands.
-- [Benchmarks](BENCHMARKS.md) â€” verified positive, negative and stopped experiments.
-- [Security model](SECURITY.md) â€” trust boundaries and operating guidance.
-- [Contributing](CONTRIBUTING.md) â€” small, verified contributions welcome.
-- [Changelog](CHANGELOG.md) â€” first release preview.
-- [License](LICENSE) â€” MIT.
+- [Quick start](QUICKSTART.md) - install, local runtime configuration and MCP registration.
+- [Workflow reference](WORKFLOWS.md) - tools, routing, staged edits, repair, DAG and benchmark commands.
+- [Benchmarks](BENCHMARKS.md) - verified positive, negative and stopped experiments.
+- [Security model](SECURITY.md) - trust boundaries and operating guidance.
+- [Contributing](CONTRIBUTING.md) - small, verified contributions welcome.
+- [Changelog](CHANGELOG.md) - first release preview.
+- [License](LICENSE) - MIT.
 
 KalfaCore is an independent project, not an official product of Qualcomm, OpenAI, Anthropic, Google, or any local model/runtime provider.
