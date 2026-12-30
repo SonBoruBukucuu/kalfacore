@@ -29,6 +29,10 @@ The offline GitHub Actions workflow has passed on Windows and Ubuntu with Python
 
 Use the same reviewed requirements and independent correctness checks for compared arms. Report failures, cache categories, local token counts and end-to-end time, along with model/runtime/platform and any changes to the experimental condition. Raw token counts are not subscription allowance or measured cost. Cloud pair commands marked `--run` must not be run as part of a routine test suite or CI; they can consume the user's cloud allowance. Never publish raw benchmark directories; share sanitized metrics and synthetic fixtures instead.
 
+## AI-assisted contributions
+
+AI-assisted contributions are welcome when the contributor discloses material AI assistance, reviews and understands the proposed changes, and provides reproducible evidence. The contributor remains responsible for correctness, licensing, and security. Do not submit unreviewed model output, fabricated results, or automated bulk issues and pull requests.
+
 ## Pull request checklist
 
 - [ ] Explain the change and its tradeoffs.
@@ -38,4 +42,4 @@ Use the same reviewed requirements and independent correctness checks for compar
 - [ ] Check that credentials, personal paths, raw logs, generated candidate files and model/runtime binaries are not part of the diff.
 - [ ] Confirm that you have the right to contribute the code and documentation under the project's MIT license. Preserve applicable third-party notices; do not assume externally sourced code can be relicensed.
 
-By submitting a contribution for inclusion, you agree to license your contribution under the project's MIT license. A dedicated private vulnerability-reporting channel has not yet been set up; avoid disclosing exploit details or sensitive information in a public issue.
+By submitting a contribution for inclusion, you agree to license your contribution under the project's MIT license. For suspected vulnerabilities, use [private vulnerability reporting](https://github.com/SonBoruBukucuu/kalfacore/security/advisories); avoid disclosing exploit details or sensitive information in a public issue.
