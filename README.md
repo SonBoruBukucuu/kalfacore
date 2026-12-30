@@ -45,6 +45,8 @@ $python = (Resolve-Path .\.venv\Scripts\python.exe).Path
 
 The smoke test performs a real stdio handshake and checks fail-closed behavior without a model or cloud call. Set up your local endpoint and optionally register it with your coding client using the [quick start guide](QUICKSTART.md). The tested TriDrake configuration uses `http://127.0.0.1:8484/v1` with `qwen4-35b-a3b`; GenieX has also been used during development. Other platform, runtime, model and client combinations need separate verification.
 
+**Try the [one-minute demo](DEMO.md)** from the current `main` source: `python benchmarks/public_demo.py` runs an offline replay with disclosed handwritten responses and real independent tests. The optional live modes demonstrate local generation and requirement-aware repair; neither makes cloud calls or claims token savings.
+
 **Compatibility:** this project was developed under the name LocalCrew. The MCP server name `localcrew`, tool names such as `localcrew_status`, environment variables `LOCALCREW_*`, skill folder `skills/localcrew` and ignored data directory `.localcrew/` remain unchanged intentionally. Existing clients do not need to re-register solely because of the public name change.
 
 ## Evidence, not promises
