@@ -2,6 +2,8 @@
 
 Thanks for helping make cloud-local AI delegation useful and measurable. KalfaCore is an experimental preview, not a production coding sandbox. Small, independently verifiable contributions are especially welcome.
 
+See the [roadmap and starter tasks](ROADMAP.md) for ways to contribute without a local model or paid API. Submit [compatibility reports](COMPATIBILITY.md) for your own platform, including failed and skipped checks. Use the [issue forms](https://github.com/SonBoruBukucuu/kalfacore/issues/new/choose) for bugs, feature ideas, or compatibility results. Please do not post security-sensitive details publicly.
+
 ## Before proposing a change
 
 - Describe the problem, the behavior you expect, your platform/runtime/model and a minimal reproduction. Do not include secrets, model weights, personal source, raw session logs or private workspace paths.
@@ -21,7 +23,7 @@ These do not require a running model or cloud allowance. Tests that require unav
 
 Add regression tests covering the original failing case and the repaired behavior. Keep generated candidates and arbitrary untrusted code out of ordinary verification unless appropriate external isolation exists. See [SECURITY.md](SECURITY.md).
 
-The repository includes an offline GitHub Actions workflow for Windows and Ubuntu with Python 3.10 and 3.12. These combinations are proposed CI checks, not verified support claims until the actual workflow passes. CI does not run local inference, cloud comparisons or benchmarks.
+The offline GitHub Actions workflow has passed on Windows and Ubuntu with Python 3.10 and 3.12. This establishes offline CI evidence, not live runtime or client compatibility on every platform. CI does not request local inference or cloud comparisons. See [COMPATIBILITY.md](COMPATIBILITY.md) for the evidence and its scope.
 
 ## Benchmark changes
 

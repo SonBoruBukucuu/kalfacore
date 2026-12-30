@@ -1,0 +1,36 @@
+name: Feature proposal
+description: Suggest a focused improvement or discuss a design tradeoff.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Small, testable changes are welcome. Keep this public issue free of private source, identifiers, logs and secrets.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Explain the task, current limitation, and who would benefit.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Describe the smallest useful change and any alternatives.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: How could we verify it?
+      description: Suggest independent tests or a reproducible example. Mention any privacy, permission, model runtime or resource tradeoffs.
+    validations:
+      required: true
+  - type: checkboxes
+    attributes:
+      label: Scope
+      options:
+        - label: I searched existing issues and did not include private information.
+          required: true

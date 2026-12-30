@@ -1,0 +1,43 @@
+name: Bug report
+description: Report a reproducible KalfaCore problem (not a security vulnerability).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Do not include credentials, private paths, source code, raw session logs, or exploit details. For possible vulnerabilities, consult [SECURITY.md](https://github.com/SonBoruBukucuu/kalfacore/blob/main/SECURITY.md) before posting.
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: KalfaCore commit or version, OS/architecture, Python version, runtime/model and coding client where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Provide steps using synthetic or public inputs, with private paths and tokens removed.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+      description: Include the exact operation that failed, a sanitized error, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: Verification results
+      description: Report offline test results and skips if available. Do not change security settings or run paid cloud benchmarks just to reproduce a bug.
+  - type: checkboxes
+    attributes:
+      label: Before submitting
+      options:
+        - label: I checked for existing issues and removed private information.
+          required: true
+        - label: This is not a security disclosure; I will not publish exploit details here.
+          required: true

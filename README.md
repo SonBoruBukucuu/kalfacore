@@ -75,6 +75,8 @@ See [SECURITY.md](SECURITY.md) for the threat model and remaining limitations. C
 - [Benchmarks](BENCHMARKS.md) - verified positive, negative and stopped experiments.
 - [Security model](SECURITY.md) - trust boundaries and operating guidance.
 - [Contributing](CONTRIBUTING.md) - small, verified contributions welcome.
+- [Compatibility](COMPATIBILITY.md) - observed platform/runtime checks and how to report your own results.
+- [Roadmap](ROADMAP.md) - upcoming priorities and starter contribution tasks.
 - [Changelog](CHANGELOG.md) - first release preview.
 - [License](LICENSE) - MIT.
 

@@ -1,0 +1,47 @@
+name: Compatibility report
+description: Share an independent platform or local-runtime test, including failures.
+title: "[Compatibility]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please read [COMPATIBILITY.md](https://github.com/SonBoruBukucuu/kalfacore/blob/main/COMPATIBILITY.md). These are voluntary tests; no model download, paid API, security settings change or personal data is required. A failed or skipped test is useful too.
+  - type: textarea
+    id: setup
+    attributes:
+      label: Test environment
+      description: Use general platform information only. Do not share device IDs, usernames, absolute paths, private endpoints or credentials.
+      placeholder: |
+        KalfaCore version/commit:
+        OS and architecture:
+        Python version:
+        CPU/GPU/NPU and RAM (optional):
+        Local runtime/version and model/quantization (if tested):
+        Coding client/version (if tested):
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Test results
+      description: Distinguish offline, actual local inference and client integration. Mark each as pass, fail, skipped or not run; report test counts and skip reasons.
+      placeholder: |
+        Offline unit tests:
+        Stdio MCP smoke:
+        Offline demo:
+        Optional live MCP smoke:
+        Optional live demo:
+        Optional client integration:
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Sanitized observations
+      description: Include minimal synthetic reproduction steps, errors, or local timings with context. No raw logs or claims of subscription savings.
+  - type: checkboxes
+    attributes:
+      label: Public report
+      options:
+        - label: I removed private information and clearly distinguished actual tests from simulations.
+          required: true
